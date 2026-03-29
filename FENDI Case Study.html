@@ -1,0 +1,1546 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fendi — La Dolce Primavera | Portfolio Case Study</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Montserrat:wght@200;300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --cream: #f5f0e8;
+    --warm-white: #faf7f2;
+    --charcoal: #1a1814;
+    --gold: #b8934a;
+    --gold-light: #d4aa6a;
+    --gold-pale: #ede0c4;
+    --taupe: #8c7f6e;
+    --mist: #e8e2d8;
+    --rust: #8b4a2f;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--warm-white);
+    color: var(--charcoal);
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 300;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* ── COVER ── */
+  .cover {
+    min-height: 100vh;
+    background: var(--charcoal);
+    display: grid;
+    grid-template-rows: 1fr auto;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .cover-texture {
+    position: absolute;
+    inset: 0;
+    background:
+      repeating-linear-gradient(
+        45deg,
+        transparent,
+        transparent 2px,
+        rgba(184,147,74,0.03) 2px,
+        rgba(184,147,74,0.03) 4px
+      );
+  }
+
+  .cover-gold-bar {
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 3px;
+    background: linear-gradient(to bottom, transparent, var(--gold), transparent);
+  }
+
+  .cover-gold-bar-right {
+    left: auto; right: 0;
+  }
+
+  .cover-content {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 80px 40px 40px;
+    position: relative;
+    z-index: 2;
+  }
+
+  .brand-mark {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 200;
+    font-size: 10px;
+    letter-spacing: 0.5em;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 60px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+  }
+
+  .brand-mark::before,
+  .brand-mark::after {
+    content: '';
+    display: block;
+    width: 40px;
+    height: 1px;
+    background: var(--gold);
+    opacity: 0.6;
+  }
+
+  .cover-eyebrow {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 200;
+    font-size: 9px;
+    letter-spacing: 0.6em;
+    color: var(--gold-light);
+    text-transform: uppercase;
+    margin-bottom: 28px;
+  }
+
+  .cover-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 300;
+    font-size: clamp(52px, 8vw, 100px);
+    line-height: 0.95;
+    color: var(--cream);
+    margin-bottom: 16px;
+    letter-spacing: -0.01em;
+  }
+
+  .cover-title em {
+    font-style: italic;
+    color: var(--gold-light);
+    display: block;
+  }
+
+  .cover-subtitle {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-weight: 300;
+    font-size: 20px;
+    color: var(--taupe);
+    margin-top: 28px;
+    letter-spacing: 0.02em;
+  }
+
+  .cover-divider {
+    width: 60px;
+    height: 1px;
+    background: var(--gold);
+    opacity: 0.5;
+    margin: 36px auto;
+  }
+
+  .cover-meta {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 40px;
+    max-width: 600px;
+    margin: 0 auto;
+  }
+
+  .cover-meta-item {
+    text-align: center;
+  }
+
+  .cover-meta-label {
+    font-size: 8px;
+    letter-spacing: 0.5em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 8px;
+  }
+
+  .cover-meta-value {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 14px;
+    color: var(--mist);
+    line-height: 1.4;
+  }
+
+  .cover-footer {
+    padding: 32px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    position: relative;
+    z-index: 2;
+    border-top: 1px solid rgba(184,147,74,0.15);
+  }
+
+  .cover-footer-text {
+    font-size: 9px;
+    letter-spacing: 0.4em;
+    text-transform: uppercase;
+    color: var(--taupe);
+  }
+
+  .scroll-cue {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 12px;
+    color: var(--taupe);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .scroll-cue::after {
+    content: '';
+    display: block;
+    width: 30px;
+    height: 1px;
+    background: var(--taupe);
+    animation: slideRight 2s ease-in-out infinite;
+  }
+
+  @keyframes slideRight {
+    0%, 100% { transform: scaleX(1); opacity: 0.5; }
+    50% { transform: scaleX(1.3); opacity: 1; }
+  }
+
+  /* ── NAV ── */
+  .toc-nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: var(--charcoal);
+    border-bottom: 1px solid rgba(184,147,74,0.2);
+    padding: 0 40px;
+  }
+
+  .toc-nav-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    gap: 0;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .toc-nav-inner::-webkit-scrollbar { display: none; }
+
+  .toc-link {
+    font-size: 8px;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    color: var(--taupe);
+    text-decoration: none;
+    padding: 18px 20px;
+    white-space: nowrap;
+    transition: color 0.3s;
+    border-bottom: 1px solid transparent;
+    margin-bottom: -1px;
+  }
+
+  .toc-link:hover {
+    color: var(--gold-light);
+    border-bottom-color: var(--gold);
+  }
+
+  /* ── SECTIONS ── */
+  .section {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 100px 40px;
+  }
+
+  .section-full {
+    padding: 100px 0;
+  }
+
+  .section + .section { border-top: 1px solid var(--mist); }
+
+  .section-label {
+    font-size: 8px;
+    letter-spacing: 0.6em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .section-label::after {
+    content: '';
+    flex: 1;
+    max-width: 40px;
+    height: 1px;
+    background: var(--gold);
+    opacity: 0.4;
+  }
+
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 300;
+    font-size: clamp(36px, 5vw, 62px);
+    line-height: 1.05;
+    color: var(--charcoal);
+    margin-bottom: 32px;
+    letter-spacing: -0.01em;
+  }
+
+  .section-title em {
+    font-style: italic;
+    color: var(--gold);
+  }
+
+  .section-lead {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px;
+    line-height: 1.6;
+    color: var(--taupe);
+    max-width: 680px;
+    margin-bottom: 48px;
+    font-style: italic;
+  }
+
+  .section-body {
+    font-size: 13px;
+    line-height: 1.9;
+    color: #4a4540;
+    max-width: 680px;
+  }
+
+  .section-body p + p { margin-top: 20px; }
+
+  /* ── DARK BAND ── */
+  .dark-band {
+    background: var(--charcoal);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .dark-band::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(
+      -45deg,
+      transparent,
+      transparent 60px,
+      rgba(184,147,74,0.03) 60px,
+      rgba(184,147,74,0.03) 61px
+    );
+  }
+
+  .dark-band .section-title { color: var(--cream); }
+  .dark-band .section-body { color: var(--mist); }
+  .dark-band .section-lead { color: var(--taupe); }
+
+  /* ── PILLARS GRID ── */
+  .pillars-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 2px;
+    margin-top: 56px;
+    background: var(--mist);
+  }
+
+  .pillar-card {
+    background: var(--warm-white);
+    padding: 48px 36px;
+    position: relative;
+  }
+
+  .dark-band .pillars-grid { background: rgba(255,255,255,0.06); }
+  .dark-band .pillar-card { background: rgba(255,255,255,0.03); }
+
+  .pillar-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 64px;
+    line-height: 1;
+    color: var(--gold-pale);
+    font-weight: 300;
+    margin-bottom: 20px;
+    opacity: 0.6;
+  }
+
+  .dark-band .pillar-num { color: rgba(184,147,74,0.25); opacity: 1; }
+
+  .pillar-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px;
+    font-weight: 400;
+    color: var(--charcoal);
+    margin-bottom: 14px;
+    line-height: 1.2;
+  }
+
+  .dark-band .pillar-title { color: var(--cream); }
+
+  .pillar-body {
+    font-size: 12px;
+    line-height: 1.8;
+    color: var(--taupe);
+  }
+
+  .pillar-gold-line {
+    position: absolute;
+    top: 0; left: 36px; right: 36px;
+    height: 2px;
+    background: linear-gradient(to right, var(--gold), transparent);
+  }
+
+  /* ── ITINERARY ── */
+  .itinerary-section {
+    background: var(--cream);
+  }
+
+  .itinerary-day {
+    margin-bottom: 80px;
+  }
+
+  .day-header {
+    display: flex;
+    align-items: baseline;
+    gap: 24px;
+    margin-bottom: 48px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid rgba(184,147,74,0.25);
+  }
+
+  .day-number {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 80px;
+    line-height: 1;
+    font-weight: 300;
+    color: var(--gold-pale);
+    opacity: 0.6;
+  }
+
+  .day-info { flex: 1; }
+
+  .day-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 34px;
+    font-weight: 400;
+    color: var(--charcoal);
+    line-height: 1.1;
+  }
+
+  .day-subtitle {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 16px;
+    color: var(--taupe);
+    margin-top: 4px;
+  }
+
+  .event-timeline {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    position: relative;
+    padding-left: 100px;
+  }
+
+  .event-timeline::before {
+    content: '';
+    position: absolute;
+    left: 56px;
+    top: 8px;
+    bottom: 8px;
+    width: 1px;
+    background: linear-gradient(to bottom, var(--gold), transparent);
+    opacity: 0.3;
+  }
+
+  .timeline-event {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 4px;
+    padding: 28px 0 28px 0;
+    border-bottom: 1px solid rgba(0,0,0,0.06);
+    position: relative;
+  }
+
+  .timeline-event:last-child { border-bottom: none; }
+
+  .event-time {
+    position: absolute;
+    left: -100px;
+    top: 32px;
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    color: var(--gold);
+    font-weight: 400;
+    white-space: nowrap;
+  }
+
+  .event-dot {
+    position: absolute;
+    left: -46px;
+    top: 36px;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--gold);
+    opacity: 0.7;
+    transform: translateX(-50%);
+  }
+
+  .event-title-row {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+  }
+
+  .event-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 20px;
+    font-weight: 400;
+    color: var(--charcoal);
+  }
+
+  .event-tag {
+    font-size: 8px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--gold);
+    background: rgba(184,147,74,0.1);
+    padding: 3px 10px;
+    border-radius: 0;
+  }
+
+  .event-location {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 13px;
+    color: var(--taupe);
+    margin-bottom: 6px;
+  }
+
+  .event-desc {
+    font-size: 12px;
+    line-height: 1.8;
+    color: #5a5550;
+    max-width: 600px;
+  }
+
+  .event-notes {
+    margin-top: 10px;
+    padding: 12px 16px;
+    background: rgba(184,147,74,0.07);
+    border-left: 2px solid rgba(184,147,74,0.4);
+    font-size: 11px;
+    color: var(--taupe);
+    font-style: italic;
+    line-height: 1.7;
+  }
+
+  /* ── STRATEGY GRID ── */
+  .two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: start;
+  }
+
+  @media (max-width: 768px) {
+    .two-col { grid-template-columns: 1fr; gap: 48px; }
+    .cover-meta { grid-template-columns: 1fr; gap: 24px; }
+    .toc-link { padding: 14px 12px; font-size: 7px; }
+    .event-timeline { padding-left: 70px; }
+    .event-time { left: -70px; font-size: 9px; }
+  }
+
+  /* ── TOUCHPOINT TABLE ── */
+  .touchpoint-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 40px;
+  }
+
+  .touchpoint-table th {
+    font-size: 8px;
+    letter-spacing: 0.4em;
+    text-transform: uppercase;
+    color: var(--gold);
+    text-align: left;
+    padding: 12px 20px;
+    border-bottom: 1px solid rgba(184,147,74,0.3);
+    font-weight: 400;
+  }
+
+  .touchpoint-table td {
+    font-size: 12px;
+    color: #4a4540;
+    padding: 18px 20px;
+    border-bottom: 1px solid var(--mist);
+    vertical-align: top;
+    line-height: 1.7;
+  }
+
+  .touchpoint-table tr:last-child td { border-bottom: none; }
+
+  .touchpoint-table td:first-child {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 16px;
+    color: var(--charcoal);
+    font-weight: 400;
+    width: 200px;
+  }
+
+  .touchpoint-table tr:hover td { background: rgba(184,147,74,0.03); }
+
+  /* ── METRICS ── */
+  .metrics-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 2px;
+    background: var(--mist);
+    margin-top: 48px;
+  }
+
+  .metric-card {
+    background: var(--charcoal);
+    padding: 40px 32px;
+    text-align: center;
+  }
+
+  .metric-value {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 52px;
+    font-weight: 300;
+    color: var(--gold-light);
+    line-height: 1;
+    margin-bottom: 12px;
+  }
+
+  .metric-label {
+    font-size: 9px;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    color: var(--taupe);
+    line-height: 1.5;
+  }
+
+  /* ── BUDGET ── */
+  .budget-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 0;
+    border-bottom: 1px solid var(--mist);
+  }
+
+  .budget-row:last-child { border-bottom: none; }
+
+  .budget-category {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 18px;
+    color: var(--charcoal);
+  }
+
+  .budget-detail {
+    font-size: 11px;
+    color: var(--taupe);
+    margin-top: 2px;
+  }
+
+  .budget-amount {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 20px;
+    color: var(--gold);
+    text-align: right;
+  }
+
+  .budget-pct {
+    font-size: 10px;
+    color: var(--taupe);
+    text-align: right;
+  }
+
+  .budget-bar-wrap {
+    height: 3px;
+    background: var(--mist);
+    margin-top: 6px;
+  }
+
+  .budget-bar {
+    height: 100%;
+    background: linear-gradient(to right, var(--gold), var(--gold-light));
+  }
+
+  /* ── QUOTE PULL ── */
+  .pull-quote {
+    border-left: 3px solid var(--gold);
+    padding: 24px 40px;
+    margin: 48px 0;
+    background: rgba(184,147,74,0.05);
+  }
+
+  .pull-quote p {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 24px;
+    line-height: 1.5;
+    color: var(--charcoal);
+    font-weight: 300;
+  }
+
+  .dark-band .pull-quote { background: rgba(184,147,74,0.08); }
+  .dark-band .pull-quote p { color: var(--cream); }
+
+  /* ── CLOSING ── */
+  .closing {
+    background: var(--charcoal);
+    text-align: center;
+    padding: 120px 40px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .closing::before {
+    content: 'FENDI';
+    position: absolute;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 200px;
+    font-weight: 200;
+    letter-spacing: 0.3em;
+    color: rgba(184,147,74,0.04);
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    white-space: nowrap;
+  }
+
+  .closing-content { position: relative; z-index: 2; }
+
+  .closing-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(36px, 5vw, 64px);
+    font-weight: 300;
+    color: var(--cream);
+    margin-bottom: 24px;
+  }
+
+  .closing-title em { font-style: italic; color: var(--gold-light); }
+
+  .closing-sub {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 18px;
+    color: var(--taupe);
+    margin-bottom: 60px;
+  }
+
+  .closing-rule {
+    width: 80px;
+    height: 1px;
+    background: var(--gold);
+    margin: 0 auto 40px;
+    opacity: 0.5;
+  }
+
+  .closing-detail {
+    font-size: 9px;
+    letter-spacing: 0.5em;
+    text-transform: uppercase;
+    color: var(--taupe);
+    line-height: 2.5;
+  }
+
+  /* ── RISK TABLE ── */
+  .risk-row {
+    display: grid;
+    grid-template-columns: 180px 100px 1fr;
+    gap: 24px;
+    padding: 20px 0;
+    border-bottom: 1px solid var(--mist);
+    align-items: start;
+    font-size: 12px;
+  }
+
+  .risk-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 16px;
+    color: var(--charcoal);
+  }
+
+  .risk-level {
+    display: inline-block;
+    font-size: 8px;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    padding: 4px 10px;
+    background: rgba(139,74,47,0.1);
+    color: var(--rust);
+  }
+
+  .risk-level.low {
+    background: rgba(184,147,74,0.1);
+    color: var(--gold);
+  }
+
+  .risk-mitigation { color: #5a5550; line-height: 1.7; }
+
+  /* Fade-in animation */
+  .fade-in {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+  }
+  .fade-in.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+</style>
+</head>
+<body>
+
+<!-- ══════════════════════════════════════════════
+     COVER
+══════════════════════════════════════════════ -->
+<section class="cover">
+  <div class="cover-texture"></div>
+  <div class="cover-gold-bar"></div>
+  <div class="cover-gold-bar cover-gold-bar-right"></div>
+
+  <div class="cover-content">
+    <div class="brand-mark">Fendi Roma — Private Client Relations</div>
+
+    <div class="cover-eyebrow">Portfolio Case Study &nbsp;·&nbsp; Private Event Concept</div>
+
+    <h1 class="cover-title">
+      La Dolce<br><em>Primavera</em>
+    </h1>
+
+    <div class="cover-subtitle">
+      A Private Spring Collection Experience for the Maison's Most Distinguished Patrons
+    </div>
+
+    <div class="cover-divider"></div>
+
+    <div class="cover-meta">
+      <div class="cover-meta-item">
+        <div class="cover-meta-label">Venue</div>
+        <div class="cover-meta-value">Villa Cimbrone<br>Ravello, Amalfi Coast</div>
+      </div>
+      <div class="cover-meta-item">
+        <div class="cover-meta-label">Collection</div>
+        <div class="cover-meta-value">Fendi Spring / Summer<br>2026</div>
+      </div>
+      <div class="cover-meta-item">
+        <div class="cover-meta-label">Guest Profile</div>
+        <div class="cover-meta-value">20–25 Distinguished<br>Private Patrons</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="cover-footer">
+    <div class="cover-footer-text">Confidential — Portfolio Use Only</div>
+    <div class="scroll-cue">Continue</div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════
+     STICKY NAV
+══════════════════════════════════════════════ -->
+<nav class="toc-nav">
+  <div class="toc-nav-inner">
+    <a href="#concept" class="toc-link">01 — Concept</a>
+    <a href="#strategy" class="toc-link">02 — Strategy</a>
+    <a href="#itinerary" class="toc-link">03 — Itinerary</a>
+    <a href="#experience" class="toc-link">04 — Guest Experience</a>
+    <a href="#budget" class="toc-link">05 — Budget</a>
+    <a href="#metrics" class="toc-link">06 — Metrics</a>
+    <a href="#risk" class="toc-link">07 — Risk</a>
+    <a href="#post-event" class="toc-link">08 — Post-Event</a>
+  </div>
+</nav>
+
+<!-- ══════════════════════════════════════════════
+     01 — EVENT CONCEPT
+══════════════════════════════════════════════ -->
+<div id="concept">
+<div class="section fade-in">
+  <div class="section-label">01 — Event Concept</div>
+  <h2 class="section-title">The Vision:<br><em>La Dolce Primavera</em></h2>
+
+  <p class="section-lead">
+    "La Dolce Primavera" transcends the conventions of a product event — an immersive sensory world that places Fendi's Spring 2026 collection in dialogue with the most spectacular landscape in Italy.
+  </p>
+
+  <div class="two-col">
+    <div class="section-body">
+      <p>Villa Cimbrone in Ravello sits suspended above the Tyrrhenian Sea, its Terrace of Infinity offering one of the most cinematically beautiful views in the world. The villa functions as a collaborator — a living architectural partner to the collection. The Fendi Spring collection, with its themes of lightness, blooming femininity, and Italian artisanship, finds its perfect natural counterpart here.</p>
+
+      <p>The event is designed for 20 to 25 of the Maison's most esteemed private patrons across two nights, positioned as an act of <em>deep intimacy</em> — a curated life experience that reveals the Fendi universe at its most personal. Every element, from the arrival transfer to the farewell gift, is considered as a chapter in a larger story.</p>
+
+      <p>Private clients at this level have attended every presentation, visited every flagship, and own the archive. What they have rarely experienced is a maison that knows them well enough to build something around them. This event is that proposition: a two-day encounter with Fendi that is personal before it is commercial, and cultural before it is transactional.</p>
+    </div>
+
+    <div>
+      <div class="pull-quote">
+        <p>"The most powerful act in private client relations is making someone feel like an experience was designed for them alone — even when it was not."</p>
+      </div>
+      <div class="section-body">
+        <p><strong style="font-weight:500; letter-spacing:0.05em; font-size:10px; text-transform:uppercase; color: var(--gold);">Creative Theme:</strong> Spring awakening — the tension between Roman architectural grandeur and the wild, lush bloom of the Amalfi gardens. Fendi's SS26 palette of ivory, blush, sage, and warm terracotta echoes the villa's rose-covered pergolas and sun-warmed stone.</p>
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- ══════════════════════════════════════════════
+     02 — STRATEGIC APPROACH
+══════════════════════════════════════════════ -->
+<div id="strategy" class="dark-band">
+<div class="section fade-in">
+  <div class="section-label" style="color:var(--gold);">02 — Strategic Approach</div>
+  <h2 class="section-title">Four Pillars of <em>Private Client Strategy</em></h2>
+
+  <p class="section-lead">Every decision in this event serves one of four strategic mandates. Luxury is intention made visible — and every element here is fully deliberate.</p>
+
+  <div class="pillars-grid">
+    <div class="pillar-card">
+      <div class="pillar-gold-line"></div>
+      <div class="pillar-num">I</div>
+      <div class="pillar-title">Hyper-Personalization at Scale</div>
+      <div class="pillar-body">Each guest receives a pre-arrival questionnaire framed as a "travel preferences form" — but in reality it is a 360° data intake. Preferred room temperature, dietary philosophy, aesthetic language, passion topics, and travel history. This data feeds every touchpoint from the welcome suite to the dinner menu card.</div>
+    </div>
+    <div class="pillar-card">
+      <div class="pillar-gold-line"></div>
+      <div class="pillar-num">II</div>
+      <div class="pillar-title">Commerce Through Culture</div>
+      <div class="pillar-body">The collection enters the event as atmosphere, not inventory. Looks appear in context — on the terrace at golden hour, at the aperitivo table, in conversation. The formal atelier session is positioned as access to the design team, not a sales appointment. Guests arrive at commercial decisions through genuine desire rather than structured persuasion.</div>
+    </div>
+    <div class="pillar-card">
+      <div class="pillar-gold-line"></div>
+      <div class="pillar-num">III</div>
+      <div class="pillar-title">Memory Architecture</div>
+      <div class="pillar-body">Every hour is designed to produce a singular, shareable, emotionally resonant memory. The "Infinity Moment" at dusk on the Belvedere Terrace, with the sea below and a string quartet playing, is designed to be the defining image of a guest's Fendi relationship — a feeling that endures long after the final transfer.</div>
+    </div>
+    <div class="pillar-card">
+      <div class="pillar-gold-line"></div>
+      <div class="pillar-num">IV</div>
+      <div class="pillar-title">Relationship Capital</div>
+      <div class="pillar-body">Private client events function as deposits into an ongoing relationship account. Every gesture is designed to be remembered six months later: the handwritten note that references a guest's passion for Byzantine art, the follow-up call that happens to coincide with their birthday. The event plants seeds that bloom across a full year's client journey.</div>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- ══════════════════════════════════════════════
+     03 — ITINERARY
+══════════════════════════════════════════════ -->
+<div id="itinerary" class="itinerary-section">
+<div class="section fade-in">
+  <div class="section-label">03 — Full Event Itinerary</div>
+  <h2 class="section-title">Two Days,<br><em>Infinite Memory</em></h2>
+  <p class="section-lead">A two-day, two-night residential experience. The schedule is structured but never rigid — private client time is elastic by design.</p>
+
+  <!-- DAY 0 -->
+  <div class="itinerary-day">
+    <div class="day-header">
+      <div class="day-number">0</div>
+      <div class="day-info">
+        <div class="day-title">Eve of Arrival — The Prelude</div>
+        <div class="day-subtitle">Guest communications & pre-arrival curation</div>
+      </div>
+    </div>
+
+    <div class="event-timeline">
+      <div class="timeline-event">
+        <div class="event-time">–14 days</div>
+        <div class="event-dot"></div>
+        <div class="event-title-row">
+          <div class="event-name">Invitation Suite Delivery</div>
+          <div class="event-tag">Correspondence</div>
+        </div>
+        <div class="event-location">Delivered to the guest's primary residence</div>
+        <div class="event-desc">A hand-stitched, cream leather-bound dossier arrives at each guest's home. Inside: an embossed invitation, a hand-painted watercolor card of Villa Cimbrone, a small flacon of a custom Fendi fragrance blended to evoke the Amalfi gardens, and a "Preferences Companion" booklet styled as a journal rather than a form.</div>
+        <div class="event-notes">Strategic note: The invitation itself is the first act of the event. It must be precious enough to keep. Guests have reported saving these suites for years.</div>
+      </div>
+
+      <div class="timeline-event">
+        <div class="event-time">–7 days</div>
+        <div class="event-dot"></div>
+        <div class="event-title-row">
+          <div class="event-name">Personal Concierge Call</div>
+          <div class="event-tag">Outreach</div>
+        </div>
+        <div class="event-location">By phone — client relations manager, personally</div>
+        <div class="event-desc">A brief, warm call — purposefully conversational in tone. The client relations manager references something specific to each guest: "I know you adore contemporary art — I've asked our team to arrange something special in Ravello you won't find in any guide." The logistics are woven in naturally.</div>
+      </div>
+
+      <div class="timeline-event">
+        <div class="event-time">–24 hrs</div>
+        <div class="event-dot"></div>
+        <div class="event-title-row">
+          <div class="event-name">Digital Welcome Dossier</div>
+          <div class="event-tag">Digital</div>
+        </div>
+        <div class="event-location">Delivered via encrypted link, Fendi-branded</div>
+        <div class="event-desc">A beautifully designed digital companion: villa floor plan, their private suite key features, curated weather advice, packing suggestions framed as editorial ("What to bring to a Fendi garden"), plus their personalized schedule.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- DAY 1 -->
+  <div class="itinerary-day">
+    <div class="day-header">
+      <div class="day-number">I</div>
+      <div class="day-info">
+        <div class="day-title">Arrivo — The Arrival</div>
+        <div class="day-subtitle">Transfer · First Impressions · Aperitivo · Collection Reveal · Dinner</div>
+      </div>
+    </div>
+
+    <div class="event-timeline">
+      <div class="timeline-event">
+        <div class="event-time">10:00</div>
+        <div class="event-dot"></div>
+        <div class="event-title-row">
+          <div class="event-name">Private Helicopter or Boat Transfer</div>
+          <div class="event-tag">Transfer</div>
+        </div>
+        <div class="event-location">Capodichino Airport, Naples — or Positano pier</div>
+        <div class="event-desc">Guests flying into Naples are met airside by a Fendi representative. International transfers arrive at Positano pier where a restored 1960s Riva speedboat — branded discreetly — ferries guests along the Amalfi Coast. The journey is part of the event: champagne on board, a briefing that frames Ravello's artistic heritage and connection to music, literature, and architecture.</div>
+        <div class="event-notes">Alternative: For guests with private aviation, Salerno airport coordination. All transfers are singular — no group shuttles for private arrivals.</div>
+      </div>
+
+      <div class="timeline-event">
+        <div class="event-time">13:00</div>
+        <div class="event-dot"></div>
+        <div class="event-title-row">
+          <div class="event-name">Arrival at Villa Cimbrone</div>
+          <div class="event-tag">Welcome</div>
+        </div>
+        <div class="event-location">Villa Cimbrone main entrance, Ravello</div>
+        <div class="event-desc">Guests are received at the villa gate — not by a crowd, but by a single, gracious Fendi host who has been briefed fully on each guest. The medieval entrance pathway, flanked by bougainvillea and ancient stone, is flanked softly with beeswax candles in glass lanterns. No signage. No branding. Just atmosphere.</div>
+      </div>
+
+      <div class="timeline-event">
+        <div class="event-time">13:30</div>
+        <div class="event-dot"></div>
+        <div class="event-title-row">
+          <div class="event-name">Suite Welcome & Private Settling</div>
+          <div class="event-tag">Accommodation</div>
+        </div>
+        <div class="event-location">Private suites throughout the villa</div>
+        <div class="event-desc">Each suite is curated according to the guest's preferences file. Fresh flowers matched to individual color preferences, a hand-written welcome note referencing something personal, a chilled bottle of their preferred wine or beverage, and a Fendi "travel companion" kit — a small leather pouch containing villa essentials, sun cream, a garden map, and a note from the creative director.</div>
+      </div>
+
+      <div class="timeline-event">
+        <div class="event-time">16:00</div>
+        <div class="event-dot"></div>
+        <div class="event-title-row">
+          <div class="event-name">Welcome Aperitivo — The Belvedere Terrace</div>
+          <div class="event-tag">Social</div>
+        </div>
+        <div class="event-location">Terrace of Infinity, overlooking the Tyrrhenian Sea</div>
+        <div class="event-desc">Villa Cimbrone's Terrace of Infinity, the estate's most iconic space, is set for an intimate aperitivo. Campari Spritz and chilled Greco di Tufo alongside Amalfi-sourced antipasti. A string duo plays quietly at the far end of the terrace. The styling of the space uses the Fendi SS26 palette: ivory linens set against terracotta ceramics and lemon leaf arrangements. Guests mingle naturally, the Fendi team present but never intrusive. The collection makes its first appearance here: three models, dressed as fellow guests, naturally wearing key SS26 looks.</div>
+        <div class="event-notes">Strategic note: The "models as guests" device is carefully orchestrated. They are briefed to discuss their looks only if directly asked, and to speak about the garment as if it were their own.</div>
+      </div>
+
+      <div class="timeline-event">
+        <div class="event-time">18:30</div>
+        <div class="event-dot"></div>
+        <div class="event-title-row">
+          <div class="event-name">The Infinity Moment — Sunset Ritual</div>
+          <div class="event-tag">Signature</div>
+        </div>
+        <div class="event-location">Belvedere Terrace of Infinity</div>
+        <div class="event-desc">As the sun descends, guests are gently guided to the stone balustrade. A soloist plays a single piece: a violin composition created for this event, inspired by the Amalfi light. No speeches. No phones encouraged. Three minutes of pure, shared presence. This is the centerpiece memory of the event, designed to be the moment guests speak about for years.</div>
+        <div class="event-notes">The music composition is original, commissioned from a young Neapolitan composer. A recording is sent to guests in the post-event follow-up package.</div>
+      </div>
+
+      <div class="timeline-event">
+        <div class="event-time">20:30</div>
+        <div class="event-dot"></div>
+        <div class="event-title-row">
+          <div class="event-name">Dinner Sotto le Stelle — Rose Garden</div>
+          <div class="event-tag">Dining</div>
+        </div>
+        <div class="event-location">The Rose Garden, Villa Cimbrone</div>
+        <div class="event-desc">An intimate dinner for 20–25 guests beneath the stars in the villa's legendary rose garden. The table is a single, long corso of hand-embroidered ivory linen with Fendi-archive motif runners. Candles at three heights. Wild roses and wisteria arranged by a local Ravello florist. The menu is curated by a Michelin-starred chef from Campania, featuring a hyper-local tasting menu with Amalfi lemons, Cetara anchovies, slow-braised Caserta lamb, and Neapolitan pastry. Each course is introduced briefly by the chef: not a lecture, a conversation. Wines from Campania and Basilicata, selected by a sommelier who spent the previous week tasting with local producers.</div>
+        <div class="event-notes">Menu cards are hand-lettered by a local calligrapher and personalized per guest, becoming a keepsake. Dietary requirements are addressed invisibly. No guest receives a "special plate" that signals their restriction.</div>
+      </div>
+
+      <div class="timeline-event">
+        <div class="event-time">23:00</div>
+        <div class="event-dot"></div>
+        <div class="event-title-row">
+          <div class="event-name">Notturno — The Night Garden</div>
+          <div class="event-tag">Closing</div>
+        </div>
+        <div class="event-location">Villa gardens & terraces</div>
+        <div class="event-desc">After dinner, guests may roam the garden paths lit with paper lanterns. A small bar is set up in the Temple of Ceres pavilion serving digestifs and local liqueurs. Some guests retire; others linger in the garden until the small hours. The atmosphere is unhurried. Staff remain available but invisible.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- DAY 2 -->
+  <div class="itinerary-day">
+    <div class="day-header">
+      <div class="day-number">II</div>
+      <div class="day-info">
+        <div class="day-title">Scoperta — Discovery</div>
+        <div class="day-subtitle">Morning · Atelier Experience · Ravello · Farewell</div>
+      </div>
+    </div>
+
+    <div class="event-timeline">
+      <div class="timeline-event">
+        <div class="event-time">07:30</div>
+        <div class="event-dot"></div>
+        <div class="event-title-row">
+          <div class="event-name">Dawn Yoga on the Belvedere</div>
+          <div class="event-tag">Wellness · Optional</div>
+        </div>
+        <div class="event-location">Terrace of Infinity</div>
+        <div class="event-desc">Optional for guests who requested it. A small group session at dawn, with the sea below still misty. Led by a Rome-based teacher who integrates breathwork with Italian philosophy: "il dolce far niente" as a corporeal practice. Followed by herbal teas and local honey on the terrace.</div>
+      </div>
+
+      <div class="timeline-event">
+        <div class="event-time">09:00</div>
+        <div class="event-dot"></div>
+        <div class="event-title-row">
+          <div class="event-name">Private Breakfast — The Pergola</div>
+          <div class="event-tag">Dining</div>
+        </div>
+        <div class="event-location">Villa Cimbrone wisteria pergola</div>
+        <div class="event-desc">An abundant Campanian breakfast spread across the long pergola table: fresh sfogliatelle from a Salerno pastry kitchen, Fior di latte from the hills above Agerola, blood orange juices, artisan preserves. The Fendi SS26 lookbook rests quietly at each place like a beautiful art book — available, unhurried, entirely without pressure.</div>
+      </div>
+
+      <div class="timeline-event">
+        <div class="event-time">11:00</div>
+        <div class="event-dot"></div>
+        <div class="event-title-row">
+          <div class="event-name">Private Atelier — The Collection Session</div>
+          <div class="event-tag">Commerce · Core</div>
+        </div>
+        <div class="event-location">The Grand Salon, Villa Cimbrone</div>
+        <div class="event-desc">The Grand Salon is transformed into a Fendi atelier. The SS26 collection is presented not on a runway but in a series of intimate salon vignettes: eight looks displayed with accompanying accessories, each illuminated as if in the Fendi Rome studio. A senior Fendi design representative presents the collection's story: its references, its craftsmanship, the fabrics sourced from Biella and Como. Guests are invited to touch the pieces, try them, and ask questions. Private styling appointments are offered in pairs of 20 minutes each, with a dedicated client advisor who has reviewed each guest's purchase history and taste profile.</div>
+        <div class="event-notes">Order-taking happens naturally within the styling session, never as a separate commercial moment. The client advisor is briefed to record interest and follow up, not to close on-site unless the guest initiates.</div>
+      </div>
+
+      <div class="timeline-event">
+        <div class="event-time">13:00</div>
+        <div class="event-dot"></div>
+        <div class="event-title-row">
+          <div class="event-name">Lunch at the Pergola — Arte & Cucina</div>
+          <div class="event-tag">Dining</div>
+        </div>
+        <div class="event-location">Villa gardens, long table</div>
+        <div class="event-desc">A more relaxed long-table lunch in the lower gardens. Local white wines accompany mezze-style Campanian dishes and hand-made pasta. An art historian joins as a guest, introduced simply as a fascinating presence, who speaks about the history of Villa Cimbrone's artistic visitors: among them Virginia Woolf, Greta Garbo and E.M. Forster. This positions Fendi within a lineage of cultural patronage naturally and eloquently.</div>
+      </div>
+
+      <div class="timeline-event">
+        <div class="event-time">15:00</div>
+        <div class="event-dot"></div>
+        <div class="event-title-row">
+          <div class="event-name">Ravello Immersion — Private Itineraries</div>
+          <div class="event-tag">Cultural · Optional</div>
+        </div>
+        <div class="event-location">Ravello town, Villa Rufolo, private ateliers</div>
+        <div class="event-desc">Each guest is offered a personalized Ravello itinerary, drawn from their preferences questionnaire. Art collectors are guided to a private viewing with a local contemporary sculptor. Music lovers visit the Ravello Festival foundation archive. Others explore the ceramics of a fifth-generation artisan whose workshop sits above the town square. All excursions are private; all guides are briefed to subtly reinforce themes of Italian craftsmanship, connecting naturally to Fendi's own artisanal DNA.</div>
+      </div>
+
+      <div class="timeline-event">
+        <div class="event-time">17:30</div>
+        <div class="event-dot"></div>
+        <div class="event-title-row">
+          <div class="event-name">Farewell Cocktail & Gift Presentation</div>
+          <div class="event-tag">Closing</div>
+        </div>
+        <div class="event-location">Terrace of Infinity, final sunset</div>
+        <div class="event-desc">One final gathering on the Terrace of Infinity as the light turns. Light Aperol and Amalfi lemon cocktails. The event director speaks briefly, warmly and personally, thanking each guest by name and referencing something specific about their time together. The farewell gift: a bespoke, hand-tooled small leather tray in the Fendi Selleria tradition, personalized with the guest's initials and the event date, housed in a Fendi-branded silk-lined box. Also enclosed: the original recording of the sunset violin composition.</div>
+        <div class="event-notes">The departure gift should carry the full weight of an heirloom. Every guest will place it on their desk at home. It remains a daily Fendi touchpoint for years.</div>
+      </div>
+
+      <div class="timeline-event">
+        <div class="event-time">18:30</div>
+        <div class="event-dot"></div>
+        <div class="event-title-row">
+          <div class="event-name">Private Departures</div>
+          <div class="event-tag">Transfer</div>
+        </div>
+        <div class="event-location">Villa Cimbrone — Positano pier or Salerno airport</div>
+        <div class="event-desc">Departures are staggered by 20 minutes to ensure each guest receives a fully private farewell. The same host who received each guest at arrival accompanies them to their transfer, closing the circle of personal attention.</div>
+      </div>
+    </div>
+  </div>
+
+</div>
+</div>
+
+<!-- ══════════════════════════════════════════════
+     04 — GUEST EXPERIENCE TOUCHPOINTS
+══════════════════════════════════════════════ -->
+<div id="experience" class="dark-band">
+<div class="section fade-in">
+  <div class="section-label" style="color:var(--gold);">04 — Guest Experience Architecture</div>
+  <h2 class="section-title">Designed Across <em>Every Interaction</em></h2>
+  <p class="section-lead">A private client event is a continuous thread of care. Every interaction either deepens or diminishes the relationship — and each has been considered accordingly.</p>
+
+  <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2px; background: rgba(255,255,255,0.06); margin-top: 56px;">
+
+    <div style="background: rgba(255,255,255,0.03); padding: 36px 32px; border-top: 1px solid rgba(184,147,74,0.15);">
+      <div style="font-size:9px; letter-spacing:0.4em; text-transform:uppercase; color:var(--gold); margin-bottom:12px;">Pre-Arrival</div>
+      <div style="font-family:'Cormorant Garamond'; font-size:19px; color:var(--cream); margin-bottom:12px; font-weight:400;">Invitation Suite</div>
+      <div style="font-size:12px; color:var(--taupe); line-height:1.8;">Hand-delivered to the guest's residence. Sets the register for everything that follows and establishes the event as something worth anticipating.</div>
+    </div>
+
+    <div style="background: rgba(255,255,255,0.03); padding: 36px 32px; border-top: 1px solid rgba(184,147,74,0.15);">
+      <div style="font-size:9px; letter-spacing:0.4em; text-transform:uppercase; color:var(--gold); margin-bottom:12px;">Pre-Arrival</div>
+      <div style="font-family:'Cormorant Garamond'; font-size:19px; color:var(--cream); margin-bottom:12px; font-weight:400;">Concierge Call</div>
+      <div style="font-size:12px; color:var(--taupe); line-height:1.8;">A personal call seven days prior, referencing something specific to each guest. Logistics are handled, but the tone is that of a conversation between people who know each other.</div>
+    </div>
+
+    <div style="background: rgba(255,255,255,0.03); padding: 36px 32px; border-top: 1px solid rgba(184,147,74,0.15);">
+      <div style="font-size:9px; letter-spacing:0.4em; text-transform:uppercase; color:var(--gold); margin-bottom:12px;">Arrival</div>
+      <div style="font-family:'Cormorant Garamond'; font-size:19px; color:var(--cream); margin-bottom:12px; font-weight:400;">Welcome Suite Curation</div>
+      <div style="font-size:12px; color:var(--taupe); line-height:1.8;">Each suite is configured from the preferences file: flowers, fragrance, temperature, reading material, beverage. The details no one announces but every guest registers.</div>
+    </div>
+
+    <div style="background: rgba(255,255,255,0.03); padding: 36px 32px; border-top: 1px solid rgba(184,147,74,0.15);">
+      <div style="font-size:9px; letter-spacing:0.4em; text-transform:uppercase; color:var(--gold); margin-bottom:12px;">Throughout</div>
+      <div style="font-family:'Cormorant Garamond'; font-size:19px; color:var(--cream); margin-bottom:12px; font-weight:400;">Host-to-Guest Ratio</div>
+      <div style="font-size:12px; color:var(--taupe); line-height:1.8;">1:4 across the full event. No guest searches for assistance. Anticipatory service is invisible by design — its quality is felt only in the absence of friction.</div>
+    </div>
+
+    <div style="background: rgba(255,255,255,0.03); padding: 36px 32px; border-top: 1px solid rgba(184,147,74,0.15);">
+      <div style="font-size:9px; letter-spacing:0.4em; text-transform:uppercase; color:var(--gold); margin-bottom:12px;">Signature Moment</div>
+      <div style="font-family:'Cormorant Garamond'; font-size:19px; color:var(--cream); margin-bottom:12px; font-weight:400;">The Infinity Moment</div>
+      <div style="font-size:12px; color:var(--taupe); line-height:1.8;">An original violin composition performed at dusk on the Terrace of Infinity. Designed to be the emotional peak of the event — the memory that persists and binds the experience to Fendi.</div>
+    </div>
+
+    <div style="background: rgba(255,255,255,0.03); padding: 36px 32px; border-top: 1px solid rgba(184,147,74,0.15);">
+      <div style="font-size:9px; letter-spacing:0.4em; text-transform:uppercase; color:var(--gold); margin-bottom:12px;">Commerce</div>
+      <div style="font-family:'Cormorant Garamond'; font-size:19px; color:var(--cream); margin-bottom:12px; font-weight:400;">Atelier Session</div>
+      <div style="font-size:12px; color:var(--taupe); line-height:1.8;">A pre-briefed client advisor presents the collection privately, informed by each guest's purchase history and stated preferences. Access, not a sales appointment.</div>
+    </div>
+
+    <div style="background: rgba(255,255,255,0.03); padding: 36px 32px; border-top: 1px solid rgba(184,147,74,0.15);">
+      <div style="font-size:9px; letter-spacing:0.4em; text-transform:uppercase; color:var(--gold); margin-bottom:12px;">Cultural</div>
+      <div style="font-family:'Cormorant Garamond'; font-size:19px; color:var(--cream); margin-bottom:12px; font-weight:400;">Personalized Ravello Itinerary</div>
+      <div style="font-size:12px; color:var(--taupe); line-height:1.8;">Each guest's afternoon programme is drawn from their questionnaire. Art collectors, music lovers, and ceramics enthusiasts receive entirely different afternoons in the same town.</div>
+    </div>
+
+    <div style="background: rgba(255,255,255,0.03); padding: 36px 32px; border-top: 1px solid rgba(184,147,74,0.15);">
+      <div style="font-size:9px; letter-spacing:0.4em; text-transform:uppercase; color:var(--gold); margin-bottom:12px;">Farewell</div>
+      <div style="font-family:'Cormorant Garamond'; font-size:19px; color:var(--cream); margin-bottom:12px; font-weight:400;">Departure Gift</div>
+      <div style="font-size:12px; color:var(--taupe); line-height:1.8;">A hand-tooled Selleria leather tray, monogrammed with the guest's initials and the event date. An heirloom object placed on a desk at home — a daily Fendi presence for years.</div>
+    </div>
+
+    <div style="background: rgba(255,255,255,0.03); padding: 36px 32px; border-top: 1px solid rgba(184,147,74,0.15);">
+      <div style="font-size:9px; letter-spacing:0.4em; text-transform:uppercase; color:var(--gold); margin-bottom:12px;">Post-Event</div>
+      <div style="font-family:'Cormorant Garamond'; font-size:19px; color:var(--cream); margin-bottom:12px; font-weight:400;">Handwritten Note</div>
+      <div style="font-size:12px; color:var(--taupe); line-height:1.8;">From the event director, within 24 hours. Written specifically for each guest, referencing something particular to their time at the villa. Closes the narrative arc of the event.</div>
+    </div>
+
+    <div style="background: rgba(255,255,255,0.03); padding: 36px 32px; border-top: 1px solid rgba(184,147,74,0.15);">
+      <div style="font-size:9px; letter-spacing:0.4em; text-transform:uppercase; color:var(--gold); margin-bottom:12px;">Post-Event</div>
+      <div style="font-family:'Cormorant Garamond'; font-size:19px; color:var(--cream); margin-bottom:12px; font-weight:400;">Violin Recording</div>
+      <div style="font-size:12px; color:var(--taupe); line-height:1.8;">The original composition delivered privately 48 hours after departure. Every subsequent listen returns the guest to the Terrace of Infinity — a private sensory key to the experience.</div>
+    </div>
+
+  </div>
+</div>
+</div>
+
+<!-- ══════════════════════════════════════════════
+     05 — BUDGET FRAMEWORK
+══════════════════════════════════════════════ -->
+<div id="budget">
+<div class="section fade-in">
+  <div class="section-label">05 — Budget Framework</div>
+  <h2 class="section-title">Investment &<br><em>Return Architecture</em></h2>
+  <p class="section-lead">At this level of private client engagement, event investment should be modeled against relationship lifetime value, not cost-per-head. The question is never "is this too much?" but "what does retaining this client generate over five years?"</p>
+
+  <div style="max-width: 760px;">
+    <div class="budget-row">
+      <div>
+        <div class="budget-category">Venue — Villa Cimbrone (2 nights, full buyout)</div>
+        <div class="budget-detail">Exclusive use of all suites, gardens, and event spaces</div>
+        <div class="budget-bar-wrap"><div class="budget-bar" style="width:28%"></div></div>
+      </div>
+      <div style="text-align:right; min-width:120px;">
+        <div class="budget-amount">€120,000</div>
+        <div class="budget-pct">28%</div>
+      </div>
+    </div>
+
+    <div class="budget-row">
+      <div>
+        <div class="budget-category">Hospitality — Food, Beverage & Service</div>
+        <div class="budget-detail">Michelin-starred chef, sommelier, full service team, all meals</div>
+        <div class="budget-bar-wrap"><div class="budget-bar" style="width:20%"></div></div>
+      </div>
+      <div style="text-align:right; min-width:120px;">
+        <div class="budget-amount">€85,000</div>
+        <div class="budget-pct">20%</div>
+      </div>
+    </div>
+
+    <div class="budget-row">
+      <div>
+        <div class="budget-category">Private Transfers (all guests)</div>
+        <div class="budget-detail">Riva boats, helicopters, airport coordination, departure transfers</div>
+        <div class="budget-bar-wrap"><div class="budget-bar" style="width:15%"></div></div>
+      </div>
+      <div style="text-align:right; min-width:120px;">
+        <div class="budget-amount">€65,000</div>
+        <div class="budget-pct">15%</div>
+      </div>
+    </div>
+
+    <div class="budget-row">
+      <div>
+        <div class="budget-category">Event Production & Design</div>
+        <div class="budget-detail">Floral design, atelier staging, lighting, music commission, décor</div>
+        <div class="budget-bar-wrap"><div class="budget-bar" style="width:12%"></div></div>
+      </div>
+      <div style="text-align:right; min-width:120px;">
+        <div class="budget-amount">€50,000</div>
+        <div class="budget-pct">12%</div>
+      </div>
+    </div>
+
+    <div class="budget-row">
+      <div>
+        <div class="budget-category">Personalized Guest Gifts & Invitation Suites</div>
+        <div class="budget-detail">Selleria leather trays (monogrammed), invitation kits, welcome amenities</div>
+        <div class="budget-bar-wrap"><div class="budget-bar" style="width:10%"></div></div>
+      </div>
+      <div style="text-align:right; min-width:120px;">
+        <div class="budget-amount">€42,000</div>
+        <div class="budget-pct">10%</div>
+      </div>
+    </div>
+
+    <div class="budget-row">
+      <div>
+        <div class="budget-category">Staffing & Guest Relations Team</div>
+        <div class="budget-detail">Dedicated host team, client advisors, on-site coordinator, security</div>
+        <div class="budget-bar-wrap"><div class="budget-bar" style="width:8%"></div></div>
+      </div>
+      <div style="text-align:right; min-width:120px;">
+        <div class="budget-amount">€32,000</div>
+        <div class="budget-pct">8%</div>
+      </div>
+    </div>
+
+    <div class="budget-row">
+      <div>
+        <div class="budget-category">Cultural Programming & Guest Experiences</div>
+        <div class="budget-detail">Art historian, private artisan workshops, Ravello cultural access</div>
+        <div class="budget-bar-wrap"><div class="budget-bar" style="width:5%"></div></div>
+      </div>
+      <div style="text-align:right; min-width:120px;">
+        <div class="budget-amount">€18,000</div>
+        <div class="budget-pct">4%</div>
+      </div>
+    </div>
+
+    <div class="budget-row" style="border-top: 1px solid rgba(184,147,74,0.3); padding-top:24px;">
+      <div>
+        <div class="budget-category" style="font-size:22px; font-family:'Cormorant Garamond'; color:var(--charcoal);">Contingency Reserve</div>
+        <div class="budget-detail">Weather, medical, logistics, last-minute client needs — 8% of above</div>
+      </div>
+      <div style="text-align:right; min-width:120px;">
+        <div class="budget-amount">€33,000</div>
+        <div class="budget-pct">8%</div>
+      </div>
+    </div>
+
+    <div class="budget-row" style="border-top: 2px solid var(--gold); border-bottom: none; margin-top: 8px;">
+      <div>
+        <div style="font-family:'Cormorant Garamond'; font-size:26px; color:var(--charcoal); font-weight:400; letter-spacing:-0.01em;">Total Investment</div>
+        <div class="budget-detail">Per guest average: ~€18,700 · Against average client LTV of €400,000+</div>
+      </div>
+      <div style="text-align:right; min-width:120px;">
+        <div style="font-family:'Cormorant Garamond'; font-size:32px; color:var(--gold); font-weight:300;">€445,000</div>
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- ══════════════════════════════════════════════
+     06 — METRICS & SUCCESS
+══════════════════════════════════════════════ -->
+<div id="metrics" class="dark-band">
+<div class="section fade-in">
+  <div class="section-label" style="color:var(--gold);">06 — Metrics of Success</div>
+  <h2 class="section-title">How We Measure<br><em>What Matters</em></h2>
+  <p class="section-lead">Private client events resist transactional metrics. Success is measured across three timeframes and four dimensions.</p>
+
+  <div class="metrics-grid">
+    <div class="metric-card">
+      <div class="metric-value">€2.4M</div>
+      <div class="metric-label">Target Collection<br>Orders (3–6 months post-event)</div>
+    </div>
+    <div class="metric-card">
+      <div class="metric-value">90%</div>
+      <div class="metric-label">Guest Retention Rate<br>Target (12-month)</div>
+    </div>
+    <div class="metric-card">
+      <div class="metric-value">4+</div>
+      <div class="metric-label">New Client Referrals<br>Per Event (avg. target)</div>
+    </div>
+    <div class="metric-card">
+      <div class="metric-value">+35%</div>
+      <div class="metric-label">Avg. Annual Spend Uplift<br>vs. Pre-Event Baseline</div>
+    </div>
+    <div class="metric-card">
+      <div class="metric-value">NPS 9+</div>
+      <div class="metric-label">Guest Satisfaction Score<br>(Post-Event Survey)</div>
+    </div>
+    <div class="metric-card">
+      <div class="metric-value">100%</div>
+      <div class="metric-label">Follow-Up Response Rate<br>(48-hour post-event)</div>
+    </div>
+  </div>
+
+  <div class="pull-quote" style="margin-top: 56px;">
+    <p>"The most important metric of a private client event is the feeling a guest carries home: whether they felt <em>chosen</em>. That feeling is the foundation of every future purchase, referral, and relationship."</p>
+  </div>
+
+  <div class="section-body" style="color: var(--mist); margin-top: 32px;">
+    <p><strong style="color:var(--gold-light); font-weight:400; letter-spacing:0.05em; font-size:10px; text-transform:uppercase;">Qualitative Measures:</strong> Post-event, each guest receives a beautifully designed two-question card (physical) asking: "What did this experience mean to you?" and "What would you return for?" Responses are read personally by the client relations director and stored in each client's relationship file. The qualitative language clients use reveals relationship depth in ways no NPS score can capture.</p>
+  </div>
+</div>
+</div>
+
+<!-- ══════════════════════════════════════════════
+     07 — RISK MANAGEMENT
+══════════════════════════════════════════════ -->
+<div id="risk">
+<div class="section fade-in">
+  <div class="section-label">07 — Risk Management</div>
+  <h2 class="section-title">Anticipating the <em>Unscripted</em></h2>
+  <p class="section-lead">Luxury events demand rigorous risk management, executed with total invisibility. The mark of excellence is that guests never know a contingency was deployed.</p>
+
+  <div class="risk-row" style="grid-template-columns: 180px 100px 1fr;">
+    <div><div class="risk-title">Amalfi Coast Weather</div></div>
+    <div><span class="risk-level">Medium</span></div>
+    <div class="risk-mitigation">Full indoor contingency plan for all outdoor elements. The Grand Salon and internal terraces can host all event components. Weather-appropriate alternatives are briefed to all staff. An alternate "Pioggia Plan" exists for all outdoor components of the event — the dinner, aperitivo and sunset ritual each reimagined with equal beauty indoors.</div>
+  </div>
+
+  <div class="risk-row">
+    <div><div class="risk-title">Guest Dietary or Medical Needs</div></div>
+    <div><span class="risk-level low">Low</span></div>
+    <div class="risk-mitigation">All dietary requirements captured via preferences form. Medical contacts collected for all guests. A discrete on-call physician is available throughout. Emergency medical equipment including an Epi-pen kit, defibrillator and first aid supplies are present on-site. All staff complete a briefing on emergency procedures.</div>
+  </div>
+
+  <div class="risk-row">
+    <div><div class="risk-title">Last-Minute Guest Cancellation</div></div>
+    <div><span class="risk-level low">Low</span></div>
+    <div class="risk-mitigation">Event designed to function at 15–25 guests without structural change. Any late cancellation is acknowledged with a private gift delivery and a personal note: "We thought of you every moment." They are included in the post-event gift dispatch. This converts a cancellation into a relationship moment.</div>
+  </div>
+
+  <div class="risk-row">
+    <div><div class="risk-title">Transfer Disruption</div></div>
+    <div><span class="risk-level">Medium</span></div>
+    <div class="risk-mitigation">Backup ground transfer arrangements (Mercedes Sprinter fleet) on standby for all boat/helicopter routes. Fendi client relations manager has direct line to each transfer provider and all guests. No guest is ever stranded without a known solution and a personal call.</div>
+  </div>
+
+  <div class="risk-row">
+    <div><div class="risk-title">Press or Social Media Exposure</div></div>
+    <div><span class="risk-level low">Low</span></div>
+    <div class="risk-mitigation">Guests are briefed gently that this event is "entirely private — a gathering of intimate character, held close." No professional photography is conducted on-site. A set of carefully composed images, approved by Fendi communications, are provided to guests privately if they wish to share. This reframes privacy as exclusivity rather than restriction.</div>
+  </div>
+
+  <div class="risk-row" style="border-bottom:none;">
+    <div><div class="risk-title">Vendor or Supplier Failure</div></div>
+    <div><span class="risk-level low">Low</span></div>
+    <div class="risk-mitigation">All critical vendors (chef, florist, transfers, music) have confirmed backup contacts identified and briefed two weeks prior. A dedicated event logistics coordinator holds all vendor relationships and maintains a live issue log throughout the event window.</div>
+  </div>
+</div>
+</div>
+
+<!-- ══════════════════════════════════════════════
+     08 — POST-EVENT STRATEGY
+══════════════════════════════════════════════ -->
+<div id="post-event" class="dark-band">
+<div class="section fade-in">
+  <div class="section-label" style="color:var(--gold);">08 — Post-Event Client Journey</div>
+  <h2 class="section-title">The Event Ends.<br><em>The Relationship Begins.</em></h2>
+  <p class="section-lead">The 30 days following the event are the highest-leverage window in the client relationship. How we behave after is the true test of whether we meant what the event implied.</p>
+
+  <div class="pillars-grid">
+    <div class="pillar-card">
+      <div class="pillar-gold-line"></div>
+      <div class="pillar-num">24h</div>
+      <div class="pillar-title">Handwritten Personal Note</div>
+      <div class="pillar-body">Each guest receives a handwritten note from the event director and their client advisor — personal correspondence composed specifically for each individual, referencing something distinct about their time at the villa. Dispatched within 24 hours of departure.</div>
+    </div>
+    <div class="pillar-card">
+      <div class="pillar-gold-line"></div>
+      <div class="pillar-num">48h</div>
+      <div class="pillar-title">Violin Composition Delivery</div>
+      <div class="pillar-body">The original recording of the sunset violin piece arrives digitally with a brief personal note: "This was composed for this moment, for this gathering. It belongs to you now." This creates an enduring emotional connection: every future play returns them to the Terrace of Infinity.</div>
+    </div>
+    <div class="pillar-card">
+      <div class="pillar-gold-line"></div>
+      <div class="pillar-num">7 days</div>
+      <div class="pillar-title">Styling Follow-Up</div>
+      <div class="pillar-body">The personal client advisor follows up on any expressions of interest made during the atelier session. Delivered in the spirit of personal counsel: "I've been thinking about the ivory coat on you since Saturday. I'd love to arrange a private appointment to explore how it works with your wardrobe." Appointments confirmed for Rome, Milan, Paris, London, or New York as appropriate.</div>
+    </div>
+    <div class="pillar-card">
+      <div class="pillar-gold-line"></div>
+      <div class="pillar-num">30 days</div>
+      <div class="pillar-title">Curated Experience Follow-Up</div>
+      <div class="pillar-body">One month later, each guest receives something that references their Ravello experience — a rare book about Villa Cimbrone's history, a private lecture invitation at a local arts institution, or a personally curated Campanian recipe from the event chef. This maintains the conversation with no commercial pressure.</div>
+    </div>
+  </div>
+
+  <div class="section-body" style="color: var(--mist); margin-top: 60px; max-width: 100%;">
+    <p style="margin-bottom: 20px;"><strong style="color:var(--gold-light); font-weight:400; letter-spacing:0.05em; font-size:10px; text-transform:uppercase;">Long-term CRM Integration:</strong> All intelligence gathered during the event is entered into each client's CRM profile within 72 hours: their preferences, passions and the conversations they chose to have. This becomes the foundation of all future personalisation. The event serves as a data-rich inflection point in the relationship, making every subsequent interaction more considered and more personal.</p>
+    <p><strong style="color:var(--gold-light); font-weight:400; letter-spacing:0.05em; font-size:10px; text-transform:uppercase;">Annual Event Cadence:</strong> "La Dolce Primavera" is proposed as an annual franchise, rotating to a new extraordinary Italian location each year: among them Lake Como, Palazzo Grassi in Venice and Puglia, maintaining the Fendi-Italy narrative while refreshing the invitation for returning guests. Within three years, an invitation to this event becomes one of the most desired gestures in the Fendi client relationship vocabulary.</p>
+  </div>
+</div>
+</div>
+
+<!-- ══════════════════════════════════════════════
+     CLOSING
+══════════════════════════════════════════════ -->
+<div class="closing">
+  <div class="closing-content">
+    <div class="closing-title">Crafted with the conviction<br>that <em>luxury is memory.</em></div>
+    <div class="closing-sub">This case study represents my approach to private client relations, where strategy and artistry are inseparable.</div>
+    <div class="closing-rule"></div>
+    <div class="closing-detail">
+      Portfolio Case Study — Private Client Relations<br>
+      Fendi Roma · Spring/Summer 2026<br>
+      Villa Cimbrone, Ravello, Campania<br>
+      <br>
+      Confidential — Prepared for Fendi Application Review
+    </div>
+  </div>
+</div>
+
+<script>
+  // Fade-in on scroll
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
